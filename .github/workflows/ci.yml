@@ -1,9 +1,16 @@
 name: CI
 
+# The merged commit was checked on its pull request.
 on:
-  push:
-    branches: [develop, main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   nix:
